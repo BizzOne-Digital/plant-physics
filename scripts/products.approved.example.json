@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Client-approved product name",
+    "slug": "client-approved-product",
+    "description": "Approved description. No medical or cure claims.",
+    "category": "herbal-blends",
+    "priceInMinorUnits": 2999,
+    "currency": "usd",
+    "images": ["/images/products/your-product.webp"],
+    "ingredients": [],
+    "directions": "",
+    "safetyInformation": "",
+    "stock": 25,
+    "featured": true,
+    "isActive": true
+  }
+]

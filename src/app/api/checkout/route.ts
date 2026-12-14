@@ -37,7 +37,7 @@ export async function POST(req: Request) {
     // Authoritative, uncached read of current price and stock.
     const products = await Product.find(
       { _id: { $in: [...qty.keys()].map((id) => new Types.ObjectId(id)) }, isActive: true },
-      "name slug priceInMinorUnits currency stock isDemo images",
+      "name slug priceInMinorUnits currency stock isDemo comingSoon images",
     ).lean();
 
     const problems: string[] = [];
@@ -47,6 +47,7 @@ export async function POST(req: Request) {
         problems.push("One of the products in your cart is no longer available.");
         return null;
       }
+      if (p.comingSoon) problems.push(`${p.name} is coming soon and is not available to order yet.`);
       if (p.isDemo && env.isProduction) problems.push(`${p.name} is a demo product and cannot be purchased.`);
       if (p.currency !== storeConfig.currency) problems.push(`${p.name} is not available in the store currency.`);
       if (p.stock < quantity) problems.push(p.stock > 0 ? `Only ${p.stock} of ${p.name} available.` : `${p.name} is out of stock.`);

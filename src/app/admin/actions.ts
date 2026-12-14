@@ -61,8 +61,9 @@ export async function logoutAction() {
 /* ---------------- Products ---------------- */
 
 export async function saveProduct(input: unknown) {
-  return adminAction(withId(productSchema), input, async ({ id, values }) => {
+  return adminAction(withId(productSchema), input, async ({ id, values }): Promise<ActionResult> => {
     if (!storeConfig.categories.some((c) => c.id === values.category)) return { ok: false, error: "Choose a valid category.", fieldErrors: { category: ["Choose a valid category"] } };
+    if (!values.comingSoon && values.price <= 0) return { ok: false, error: "Set a price, or keep the product marked as Coming soon.", fieldErrors: { price: ["Price is required unless Coming soon is on"] } };
     const doc = {
       ...values,
       priceInMinorUnits: Math.round(values.price * 100),

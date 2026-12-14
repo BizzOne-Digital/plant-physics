@@ -1,6 +1,9 @@
 export const storeConfig = {
   currency: (process.env.STORE_CURRENCY ?? process.env.NEXT_PUBLIC_STORE_CURRENCY ?? "usd").toLowerCase(),
   categories: [
+    { id: "eye-care", label: "Eye Care" },
+    { id: "nasal-care", label: "Nasal Care" },
+    { id: "hair-body-care", label: "Hair & Body Care" },
     { id: "herbal-blends", label: "Herbal Blends" },
     { id: "botanical-oils", label: "Botanical Oils" },
     { id: "infusions", label: "Teas & Infusions" },

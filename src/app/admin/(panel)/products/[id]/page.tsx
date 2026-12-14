@@ -35,6 +35,7 @@ export default async function EditProductPage({ params }: PageProps<"/admin/prod
           images: p.images,
           featured: p.featured,
           isActive: p.isActive,
+          comingSoon: Boolean(p.comingSoon),
         }}
       />
     </>

@@ -13,7 +13,7 @@ import { resolveImage } from "@/lib/images";
 export const metadata = { title: "Products" };
 
 export default async function ProductsAdminPage() {
-  const products = await adminLoad(() => Product.find({}, "name slug category priceInMinorUnits currency stock images featured isActive isDemo").sort({ createdAt: -1 }).lean());
+  const products = await adminLoad(() => Product.find({}, "name slug category priceInMinorUnits currency stock images featured isActive isDemo comingSoon").sort({ createdAt: -1 }).lean());
   return (
     <>
       <AdminHeader title="Products" description="Add, edit and remove products in the online store." action={{ href: "/admin/products/new", label: "Add product" }} />
@@ -38,6 +38,7 @@ export default async function ProductsAdminPage() {
               <td className="space-x-1 px-4 py-3">
                 {p.isActive ? <Badge tone="good">Live</Badge> : <Badge>Hidden</Badge>}
                 {p.featured && <Badge tone="warn">Featured</Badge>}
+                {p.comingSoon && <Badge tone="warn">Coming soon</Badge>}
                 {p.isDemo && <Badge tone="bad">Demo</Badge>}
               </td>
               <td className="px-4 py-3">

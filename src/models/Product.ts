@@ -16,6 +16,8 @@ const ProductSchema = new Schema(
     featured: { type: Boolean, default: false },
     isActive: { type: Boolean, default: true },
     isDemo: { type: Boolean, default: false },
+    /** Shown on the site with "Coming Soon"; price hidden and purchase blocked. */
+    comingSoon: { type: Boolean, default: false },
   },
   { timestamps: true },
 );

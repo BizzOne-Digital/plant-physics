@@ -2,10 +2,9 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { Search, SlidersHorizontal, X, Loader2 } from "lucide-react";
-import { storeConfig } from "@/config/store";
 import { cn } from "@/lib/utils";
 
-export function ProductFilters() {
+export function ProductFilters({ categories }: { categories: { id: string; label: string }[] }) {
   const router = useRouter();
   const pathname = usePathname();
   const sp = useSearchParams();
@@ -57,7 +56,7 @@ export function ProductFilters() {
       </div>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-          {[{ id: "", label: "All" }, ...storeConfig.categories].map((c) => (
+          {[{ id: "", label: "All" }, ...categories].map((c) => (
             <button
               key={c.id}
               onClick={() => update({ category: c.id })}

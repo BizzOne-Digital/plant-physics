@@ -1,8 +1,8 @@
 /**
  * Database seeding (safe to re-run: existing records are never overwritten).
  *
- *   npm run seed                  -> page content, services, packages (+ demo products in development)
- *   npm run seed -- --no-demo     -> same, without demo products
+ *   npm run seed                  -> page content, services, packages, launch (coming-soon) products
+ *   npm run seed -- --demo        -> also add demo products (development only)
  *   npm run seed -- --prod        -> also upserts approved products from scripts/products.approved.json
  *   npm run seed -- --remove-demo -> deletes all demo products
  */
@@ -50,7 +50,11 @@ async function main() {
   }
   console.log(`Packages ready (${await PackageItem.countDocuments()}).`);
 
-  if (!args.includes("--no-demo") && !args.includes("--prod") && process.env.NODE_ENV !== "production") {
+  const { launchProducts } = await import("../src/config/launch-products");
+  for (const p of launchProducts) await Product.updateOne({ slug: p.slug }, { $setOnInsert: p }, { upsert: true });
+  console.log(`Launch products ready (${launchProducts.length}, coming soon). Add price/images in Admin > Products.`);
+
+  if (args.includes("--demo") && !args.includes("--prod") && process.env.NODE_ENV !== "production") {
     const { demoProducts } = await import("../src/config/demo-products");
     for (const p of demoProducts) await Product.updateOne({ slug: p.slug }, { $setOnInsert: p }, { upsert: true });
     console.log(`Demo products ready (${demoProducts.length}). Delete them in Admin > Products or with --remove-demo.`);

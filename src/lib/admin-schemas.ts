@@ -17,6 +17,7 @@ export const productSchema = z.object({
   images: z.array(imageUrl.min(1)).max(6).default([]),
   featured: z.boolean().default(false),
   isActive: z.boolean().default(true),
+  comingSoon: z.boolean().default(false),
 });
 export type ProductFormValues = z.input<typeof productSchema>;
 

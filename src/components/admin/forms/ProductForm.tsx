@@ -13,7 +13,7 @@ import { useAdminSubmit } from "@/components/admin/useAdminSubmit";
 export function ProductForm({ id, initial }: { id?: string; initial?: ProductFormValues }) {
   const { register, handleSubmit, control, setValue, getValues, setError, formState: { errors, isSubmitting, dirtyFields } } = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
-    defaultValues: initial ?? { name: "", slug: "", category: storeConfig.categories[0].id, price: 0, stock: 0, description: "", ingredients: [], directions: "", safetyInformation: "", images: [], featured: false, isActive: true },
+    defaultValues: initial ?? { name: "", slug: "", category: storeConfig.categories[0].id, price: 0, stock: 0, description: "", ingredients: [], directions: "", safetyInformation: "", images: [], featured: false, isActive: true, comingSoon: false },
   });
   const submit = useAdminSubmit(setError);
   const e = (k: keyof ProductFormValues) => errors[k]?.message as string | undefined;
@@ -43,6 +43,7 @@ export function ProductForm({ id, initial }: { id?: string; initial?: ProductFor
         </Field>
         <div className="flex flex-wrap gap-6 sm:col-span-2">
           <Toggle label="Visible on website" {...register("isActive")} />
+          <Toggle label="Coming soon (price hidden, not purchasable)" {...register("comingSoon")} />
           <Toggle label="Featured on homepage" {...register("featured")} />
         </div>
       </Section>

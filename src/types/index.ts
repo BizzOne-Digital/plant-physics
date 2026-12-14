@@ -13,6 +13,7 @@ export interface PublicProduct {
   stock: number;
   featured: boolean;
   isDemo: boolean;
+  comingSoon: boolean;
 }
 
 export type ProductSort = "featured" | "price-asc" | "price-desc" | "name-asc" | "name-desc";

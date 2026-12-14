@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHero } from "@/components/layout/PageHero";
 import { ProductFilters } from "@/components/products/ProductFilters";
+import { getActiveCategories } from "@/lib/products";
 import { ProductResults } from "@/components/products/ProductResults";
 import { ProductGridSkeleton } from "@/components/products/ProductSkeleton";
 
@@ -24,7 +25,7 @@ export default function ProductsPage({ searchParams }: PageProps<"/products">) {
       <section className="bg-ivory py-14 lg:py-20">
         <div className="container-x">
           <Suspense fallback={<div className="skeleton h-40" />}>
-            <ProductFilters />
+            <FiltersLoader />
           </Suspense>
           <div className="mt-10">
             <Suspense fallback={<ProductGridSkeleton />}>
@@ -35,4 +36,8 @@ export default function ProductsPage({ searchParams }: PageProps<"/products">) {
       </section>
     </>
   );
+}
+
+async function FiltersLoader() {
+  return <ProductFilters categories={await getActiveCategories()} />;
 }

@@ -15,7 +15,7 @@ export function AddToCartButton({ product, quantity = 1, buyNow = false, classNa
   const add = useCart((s) => s.add);
   const open = useCart((s) => s.open);
   const router = useRouter();
-  const soldOut = product.stock <= 0;
+  const soldOut = product.stock <= 0 || product.comingSoon;
   const invalidId = product.id.startsWith("demo-"); // preview data without a database
 
   const onClick = () => {
@@ -35,7 +35,7 @@ export function AddToCartButton({ product, quantity = 1, buyNow = false, classNa
       aria-label={soldOut ? `${product.name} is out of stock` : `${buyNow ? "Buy now" : "Add to cart"}: ${product.name}`}
     >
       {buyNow ? <Zap className="size-4" aria-hidden /> : <ShoppingCart className="size-4" aria-hidden />}
-      {soldOut ? "Out of Stock" : buyNow ? "Buy Now" : "Add to Cart"}
+      {product.comingSoon ? "Coming Soon" : soldOut ? "Out of Stock" : buyNow ? "Buy Now" : "Add to Cart"}
     </button>
   );
 }

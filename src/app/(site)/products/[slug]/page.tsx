@@ -90,11 +90,28 @@ async function ProductDetails({ params }: { params: Promise<{ slug: string }> })
               <p className="eyebrow">{categoryLabel(product.category)}</p>
               <h1 className="mt-3 font-display text-4xl font-extrabold leading-tight lg:text-5xl">{product.name}</h1>
               <div className="mt-5 flex items-center gap-4">
-                <span className="font-display text-3xl font-extrabold">{formatMoney(product.priceInMinorUnits, product.currency)}</span>
-                <StockBadge stock={product.stock} />
+                {product.comingSoon ? (
+                  <span className="rounded-full bg-gold px-4 py-1.5 text-sm font-bold tracking-wider uppercase">Coming Soon</span>
+                ) : (
+                  <>
+                    <span className="font-display text-3xl font-extrabold">{formatMoney(product.priceInMinorUnits, product.currency)}</span>
+                    <StockBadge stock={product.stock} />
+                  </>
+                )}
               </div>
               <p className="mt-6 text-[17px] leading-relaxed text-ink/80">{product.description}</p>
-              <ProductPurchase product={product} />
+              {product.comingSoon ? (
+                <div className="mt-8 rounded-2xl border border-gold/50 bg-white p-6">
+                  <p className="font-display text-lg font-bold">This product is launching soon.</p>
+                  <p className="mt-2 text-sm text-muted">Pricing, packaging and full product details will be available at launch. Join our newsletter or contact us to hear when it is ready.</p>
+                  <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                    <Link href="/#newsletter" className="inline-flex h-12 flex-1 items-center justify-center rounded-lg bg-brand-red font-display font-bold text-white hover:bg-brand-red-dark">Get Notified</Link>
+                    <Link href="/contact" className="inline-flex h-12 flex-1 items-center justify-center rounded-lg border border-ink/20 font-display font-bold hover:border-ink">Ask a Question</Link>
+                  </div>
+                </div>
+              ) : (
+                <ProductPurchase product={product} />
+              )}
               <div className="mt-10 divide-y divide-black/10 border-y border-black/10">
                 {product.ingredients.length > 0 && (
                   <details className="group py-5" open>
@@ -131,7 +148,7 @@ async function ProductDetails({ params }: { params: Promise<{ slug: string }> })
         </section>
       )}
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
-      {!product.isDemo && (
+      {!product.isDemo && !product.comingSoon && (
         <JsonLd
           data={{
             "@context": "https://schema.org",

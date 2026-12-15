@@ -13,10 +13,10 @@ export const launchProducts = [
     description: "Org Sight is part of the upcoming Plant Physics herbal range. Full product details, ingredients and directions will be shared at launch.",
   },
   {
-    name: "Clean Nasel",
-    slug: "clean-nasel",
+    name: "Clean Nasal",
+    slug: "clean-nasal",
     category: "nasal-care",
-    description: "Clean Nasel is part of the upcoming Plant Physics herbal range. Full product details, ingredients and directions will be shared at launch.",
+    description: "Clean Nasal is part of the upcoming Plant Physics herbal range. Full product details, ingredients and directions will be shared at launch.",
   },
   {
     name: "Green Love Soap",

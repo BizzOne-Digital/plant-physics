@@ -12,7 +12,7 @@ export const env = {
     pass: process.env.SMTP_PASS,
   },
   fromEmail: process.env.FROM_EMAIL,
-  businessEmail: process.env.BUSINESS_EMAIL ?? "dezvelkito@gmail.com",
+  businessEmail: process.env.BUSINESS_EMAIL ?? "plantphysics@plantphysics.com",
   timezone: process.env.BUSINESS_TIMEZONE || null,
   isProduction: process.env.NODE_ENV === "production",
 };

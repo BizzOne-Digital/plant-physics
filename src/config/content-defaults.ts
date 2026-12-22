@@ -74,7 +74,7 @@ export const defaultContent: SiteContent = {
     title: "Manager / Herbal Chemist",
     bio: "Dedicated to making personalized herbal wellness guidance more approachable and accessible.",
     quote: "Guiding your wellness journey with nature, care, and experience.",
-    photo: "",
+    photo: "/images/team/uscla-desarmes.webp",
   },
   cta: {
     title: "Your Wellness Journey Begins Here.",

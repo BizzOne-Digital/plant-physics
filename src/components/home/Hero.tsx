@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import Link from "next/link";
 import { ArrowRight, CalendarDays, ShoppingCart } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import type { SiteContent } from "@/config/content-defaults";
@@ -54,6 +55,17 @@ export function Hero({ hero }: { hero: SiteContent["hero"] }) {
             <ButtonLink href="/products" variant="outline-gold" size="lg">
               <ShoppingCart className="size-5" aria-hidden /> Shop Products <ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-1" aria-hidden />
             </ButtonLink>
+          </motion.div>
+          <motion.div {...item(0.9)} className="mt-6">
+            <Link
+              href="/booking?package=silver"
+              className="group inline-flex w-full items-center justify-between gap-4 rounded-xl border-2 border-[#b8f02a] bg-[#b8f02a] px-5 py-3.5 text-ink shadow-[0_0_30px_rgba(184,240,42,0.25)] transition hover:bg-[#c9ff3d] sm:w-auto"
+            >
+              <span className="font-display text-2xl leading-none font-extrabold tracking-tight uppercase">Got Pain?</span>
+              <span className="flex items-center gap-2 rounded-lg bg-ink px-3 py-2 text-sm font-bold text-[#b8f02a]">
+                Silver Package $150 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+              </span>
+            </Link>
           </motion.div>
         </div>
       </div>

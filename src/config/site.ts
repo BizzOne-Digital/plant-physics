@@ -12,7 +12,7 @@ export const siteConfig = {
   contact: {
     phoneDisplay: "323-492-9863",
     phoneHref: "tel:+13234929863",
-    email: "dezvelkito@gmail.com",
+    email: "plantphysics@plantphysics.com",
     whatsappDisplay: "+1 323-492-9863",
     whatsappHref: "https://wa.me/13234929863",
   },
